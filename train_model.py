@@ -28,7 +28,8 @@ y = df['class']
 model = RandomForestClassifier(n_estimators=10, max_depth=10)
 model.fit(X, y)
 
-# 4. Save the brain
+# 4. Save the brain and the encoders used at inference
 joblib.dump(model, 'iov_brain.joblib')
+joblib.dump(encoders, 'iov_encoders.joblib')
 print("Model saved as 'iov_brain.joblib'")
-
+print("Encoders saved as 'iov_encoders.joblib'")
